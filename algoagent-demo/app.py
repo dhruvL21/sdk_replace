@@ -7,7 +7,14 @@ import streamlit as st
 from dotenv import load_dotenv
 
 from algoagent import InventoryAgent, MemoryStore, PostgresStore, Product
-from algoagent.algorithms import value
+from algoagent.algorithms import reorder_point, reorder_quantity, value
+
+try:
+    from algoagent_toolkit import DecisionRule, Policy
+except ModuleNotFoundError as error:
+    if error.name != "algoagent_toolkit":
+        raise
+    Policy = None
 
 
 READ_PROMPTS = [
@@ -91,6 +98,27 @@ with st.expander("Current inventory"):
          "Stock": product.stock, "Cost/unit": float(product.unit_cost)}
         for product in products
     ], hide_index=True)
+
+if Policy is not None and products:
+    with st.expander("Toolkit example · Reorder decision"):
+        items = {product.sku: product for product in products}
+        sku = st.selectbox("SKU", items)
+        product = items[sku]
+        point = reorder_point(product)
+        quantity = reorder_quantity(product)
+        policy = Policy([
+            DecisionRule("below_reorder_point", "Recommend reorder",
+                         lambda facts: facts["stock"] <= facts["reorder_point"] and facts["quantity"] > 0,
+                         "Stock is at or below the reorder point and the target requires more units.", priority=1),
+            DecisionRule("normal_stock", "No reorder recommended", lambda facts: True,
+                         "Current stock does not trigger the reorder rule."),
+        ], required_fields=("stock", "reorder_point", "quantity"))
+        decision = policy.evaluate({"stock": product.stock, "reorder_point": point, "quantity": quantity})
+        st.write(decision.outcome)
+        st.caption(" ".join(decision.evidence))
+        st.json({"sku": sku, "stock": product.stock, "reorder_point": point,
+                 "suggested_units": quantity if decision.outcome == "Recommend reorder" else 0,
+                 "rule_ids": decision.rule_ids})
 
 for item in st.session_state.history:
     render(item)
