@@ -24,6 +24,32 @@ The demo retrieves shipping information and evaluates two return requests
 using fictional data. See the [developer guide](algoagent-toolkit/README.md)
 for custom tools, evaluation, and local data handling.
 
+## Algorithms included
+
+| Algorithm | What it does in the SDK |
+| --- | --- |
+| Multinomial naïve Bayes with Laplace smoothing | Learns intents from labeled requests and ranks possible intents for a new message. |
+| Normalized phrase matching | Counts distinct configured phrases and abstains when labels tie. |
+| BM25 | Ranks documents, passages, and sentences by relevance to a query. |
+| Reciprocal Rank Fusion (RRF) | Combines multiple ranked search results into a single list. |
+| Greedy maximal marginal relevance (MMR) with Jaccard similarity | Selects relevant passages while reducing repetition. |
+| Query-term coverage | Checks how many distinct query terms a source sentence covers before returning it as a cited excerpt. |
+| Term-frequency scoring | Extracts keywords and selects original sentences for extractive summaries. |
+| Topological sorting | Places workflow prerequisites before the steps that depend on them. |
+| Uniform-cost search | Finds a lowest-cost sequence of actions that achieves a defined goal. |
+| Priority-based rule evaluation | Applies rules and exceptions and abstains when equally ranked rules disagree. |
+| Exact matching and `SequenceMatcher` similarity | Matches normalized records and suggests approximate matches for review. |
+| Grouped aggregation and tolerance-based reconciliation | Compares expected and actual totals, including split transactions. |
+| Interquartile range (IQR) outlier detection | Flags unusually high or low numeric values. |
+
+### Inventory algorithms
+
+- **Demand and stock coverage.** Estimate average daily sales from trailing 30-day sales, project demand at a constant rate, estimate days of stock coverage, and flag stockout candidates.
+- **Replenishment.** Calculate reorder points from lead-time demand and safety stock, and suggest quantities for a target coverage period.
+- **Inventory analysis.** Classify SKUs with ABC analysis based on cost throughput, identify dead stock and slow movers, and calculate on-hand value from stock quantity and unit cost.
+
+See the [capabilities and use cases guide](SDK_CAPABILITIES.md) for examples of what you can build with these algorithms.
+
 ## Run the combined demo locally
 
 From the repository root, use an active virtual environment and run:
