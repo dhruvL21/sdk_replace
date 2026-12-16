@@ -10,10 +10,14 @@ class Context:
     source_ids: tuple[str, ...]
 
 
-def pack_context(documents: Iterable[Document], *, max_chars: int) -> Context:
+def pack_context(
+    documents: Iterable[Document], *, max_chars: int, max_sources: int | None = None,
+) -> Context:
     """Pack whole chunks in input order, with source numbers tied to source_ids."""
     if type(max_chars) is not int or max_chars < 0:
         raise ValueError("max_chars must be a nonnegative integer.")
+    if max_sources is not None and (type(max_sources) is not int or max_sources < 1):
+        raise ValueError("max_sources must be a positive integer.")
     blocks = []
     source_ids = []
     seen_ids = set()
@@ -32,6 +36,8 @@ def pack_context(documents: Iterable[Document], *, max_chars: int) -> Context:
         seen_ids.add(document.id)
         seen_text.add(text)
         remaining -= size
+        if len(source_ids) == max_sources:
+            break
     return Context("\n\n".join(blocks), tuple(source_ids))
 
 

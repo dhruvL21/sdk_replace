@@ -9,9 +9,9 @@ AlgoAgent has two separate deliverables. The Streamlit inventory app is a browse
 
 ## Toolkit scope
 
-The toolkit includes lexical retrieval, rank fusion, source-labeled context, rule routing, evidence-backed policy decisions, evaluation against labeled cases, record matching, and dependency-ordered workflow previews. The inventory demo uses the toolkit to show which rule produced a reorder recommendation. The SDK guide includes a refund policy example that developers can adapt to other workflows.
+Version 0.2.0 includes typed tool calls, multi-turn input forms, local session memory, text extraction and masking, retrieval with source offsets, extractive summaries, policy decisions, workflow planning, and data reconciliation. The [SDK guide](algoagent-toolkit/README.md) includes runnable examples and describes the privacy boundaries. The inventory demo shows which rule produced a reorder recommendation.
 
-Document chunking with source offsets, typed tool contracts, and an MCP adapter remain on the roadmap.
+Run `python -m algoagent_toolkit` after installation to try the offline support example. The toolkit exports tool input schemas for integrations. A transport adapter for MCP remains a future extension.
 
 ## Release checklist
 
@@ -21,6 +21,6 @@ Document chunking with source offsets, typed tool contracts, and an MCP adapter 
 
 ## Status
 
-Both packages built successfully, all 25 tests passed, and the packaged demo's reorder panel and chat were verified with sample data. Public deployment and PyPI publication are pending.
+The toolkit is available from source and local package builds. Public deployment and PyPI publication are pending.
 
 See the [root README](README.md) for the exact build, installation, deployment, and publishing commands.

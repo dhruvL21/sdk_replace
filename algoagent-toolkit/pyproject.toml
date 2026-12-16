@@ -4,11 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "algoagent-toolkit"
-version = "0.1.0"
-description = "Dependency-free algorithms for retrieval and agent workflows"
+version = "0.2.0"
+description = "Offline Python tools for agents, document retrieval, policy decisions and data reconciliation"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+algoagent_toolkit = ["py.typed"]

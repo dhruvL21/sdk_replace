@@ -1,11 +1,28 @@
 # AlgoAgent
 
-AlgoAgent provides deterministic retrieval and decision tools for Python applications.
+AlgoAgent is a Python SDK for building offline agents and document question-answering pipelines without an LLM. Combine trainable intent classification, cited document search, validated tool calls, policies, and workflow planning for the tasks your application supports.
 
 | Project | Purpose | Distribution |
 | --- | --- | --- |
-| [`algoagent-toolkit`](algoagent-toolkit/README.md) | General-purpose retrieval, policy evaluation, offline replay, record matching, and dependency planning | Python package, intended for PyPI |
+| [`algoagent-toolkit`](algoagent-toolkit/README.md) | Offline agents, trainable intent routing, cited question answering, validated tools, policies, planning, and data reconciliation | Standalone Python package |
 | [`algoagent-demo`](algoagent-demo/README.md) | Streamlit inventory example with sample data, inventory-specific calculations, and a toolkit-powered reorder decision | Hosted browser demo |
+
+## Try the toolkit
+
+The [model-free document assistant example](algoagent-toolkit/README.md#build-a-model-free-document-assistant) combines a trained intent router, a registered tool, and question answering with source citations.
+
+Follow the [installation and usage instructions](INSTRUCTIONS.md) to install the wheel offline, build a local search agent, and connect it to an existing app.
+
+Run the included support agent from the workspace root with Python 3.10 or newer.
+
+```powershell
+python -m pip install ./algoagent-toolkit
+python -m algoagent_toolkit
+```
+
+The demo retrieves shipping information and evaluates two return requests
+using fictional data. See the [developer guide](algoagent-toolkit/README.md)
+for custom tools, evaluation, and local data handling.
 
 ## Run the combined demo locally
 
@@ -51,7 +68,7 @@ can enable the separate PostgreSQL example. Deploy from a clean source tree.
 
    ```powershell
    python -m twine upload --repository testpypi dist/*
-   python -m pip install --index-url https://test.pypi.org/simple/ --no-deps algoagent-toolkit==0.1.0
+   python -m pip install --index-url https://test.pypi.org/simple/ --no-deps algoagent-toolkit==0.2.0
    python -c "from algoagent_toolkit import Policy, BM25Index; print('import OK')"
    ```
 
